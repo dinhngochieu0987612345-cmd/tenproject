@@ -18,9 +18,11 @@
         </ul>
     </div>
 
-    @if(session('success'))
-        <div class="alert-success" style="background: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 6px; margin-bottom: 25px; border-left: 5px solid #43a047;">
-            {{ session('success') }}
+
+    @if($keyword)
+        <div class="search-info" style="margin-bottom: 30px; border-bottom: 1px solid #eee; padding-bottom: 10px;">
+            <p style="font-size: 18px;">Tìm thấy <strong>{{ $foods->count() }}</strong> sản phẩm cho từ khóa: <span style="color: var(--primary-color);">"{{ $keyword }}"</span></p>
+            <a href="{{ route('food.index') }}" style="font-size: 14px; color: var(--text-muted); text-decoration: none;">&times; Xóa tìm kiếm</a>
         </div>
     @endif
 

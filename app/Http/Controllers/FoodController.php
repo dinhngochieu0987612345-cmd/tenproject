@@ -11,15 +11,26 @@ class FoodController extends Controller
     public function index(Request $request)
     {
         $category = $request->get('category');
+        $keyword = $request->get('key');
+        
+        $query = Food::query();
+
         if ($category) {
-            $foods = Food::where('category', $category)->get();
-        } else {
-            $foods = Food::all();
+            $query->where('category', $category);
         }
+        
+        if ($keyword) {
+            $query->where(function($q) use ($keyword) {
+                $q->where('name', 'like', "%$keyword%")
+                  ->orWhere('description', 'like', "%$keyword%");
+            });
+        }
+
+        $foods = $query->get();
         
         $categories = ['Hoa quả', 'Thực phẩm khô', 'Rau hữu cơ', 'Sản phẩm nổi bật'];
         
-        return view('food.index', compact('foods', 'categories', 'category'));
+        return view('food.index', compact('foods', 'categories', 'category', 'keyword'));
     }
 
     public function create()

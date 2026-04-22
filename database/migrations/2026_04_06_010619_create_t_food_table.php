@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('image')->nullable();
             $table->text('description')->nullable();
             $table->string('sodium')->nullable();
-            $table->string('fiber')->nullable();
+            $table->string('fiber')->nullable();    
             $table->string('vitamin_c')->nullable();
             $table->timestamps();
         });

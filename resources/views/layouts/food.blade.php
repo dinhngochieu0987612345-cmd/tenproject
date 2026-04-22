@@ -29,13 +29,23 @@
                 <li><a href="{{ route('food.create') }}" style="color: var(--primary-color);">+ Thêm mới</a></li>
             </ul>
         </nav>
-        <div class="search-icon">
-            <i class="fa fa-search"></i>
-        </div>
+        <form action="{{ route('food.index') }}" method="GET" class="search-form">
+            <input type="text" name="key" placeholder="Tìm kiếm sản phẩm..." value="{{ request('key') }}">
+            <button type="submit">
+                <i class="fa fa-search"></i>
+            </button>
+        </form>
     </div>
 </header>
 
 <main class="container">
+    @if(session('success') || session('thongbao'))
+        <div class="alert-notification" style="background: #e8f5e9; color: #2e7d32; padding: 15px; border-radius: 8px; margin: 20px 0; border-left: 5px solid #43a047; font-weight: 600; display: flex; align-items: center; gap: 10px;">
+            <i class="fa-solid fa-circle-check"></i>
+            {{ session('success') ?? session('thongbao') }}
+        </div>
+    @endif
+
     @yield('content')
 </main>
 
