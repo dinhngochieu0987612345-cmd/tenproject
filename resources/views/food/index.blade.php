@@ -30,7 +30,7 @@
         @forelse($foods as $food)
             <div class="product-card">
                 <div class="product-img">
-                    <img src="{{ str_contains($food->image, 'http') ? $food->image : asset($food->image) }}" alt="{{ $food->name }}">
+                    <img src="{{ str_contains($food->image, 'http') ? $food->image : (Str::startsWith($food->image, 'img/') ? asset($food->image) : asset('storage/' . $food->image)) }}" alt="{{ $food->name }}">
                 </div>
                 <div class="product-info">
                     <h3 class="product-name">{{ $food->name }}</h3>
@@ -40,7 +40,15 @@
                             <span class="old-price">{{ $food->old_price }}</span>
                         @endif
                     </div>
-                    <a href="{{ route('food.show', $food->id) }}" class="btn-detail">CHI TIẾT</a>
+                    <div style="display: flex; gap: 5px; margin-top: 15px;">
+                        <a href="{{ route('food.show', $food->id) }}" class="btn-detail" style="flex: 1; text-align: center; padding: 10px 5px; font-size: 13px;">CHI TIẾT</a>
+                        <a href="{{ route('food.edit', $food->id) }}" class="btn-detail" style="flex: 1; text-align: center; background-color: #ffb300; color: #fff; padding: 10px 5px; font-size: 13px;">SỬA</a>
+                        <form action="{{ route('food.destroy', $food->id) }}" method="POST" style="flex: 1; margin: 0;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn-detail" style="width: 100%; height: 100%; text-align: center; background-color: #e53935; color: white; padding: 10px 5px; font-size: 13px; border: none; cursor: pointer; border-radius: 4px;" onclick="return confirm('Bạn chắc chắn muốn xóa sản phẩm này này?')">XÓA</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         @empty

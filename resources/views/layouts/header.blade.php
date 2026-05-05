@@ -11,6 +11,7 @@
 					<ul class="top-details menu-beta l-inline">
 						@if(Auth::check())
 							<li><a href="#"><i class="fa fa-user"></i>Chào bạn {{Auth::user()->name}}</a></li>
+							<li><a href="{{ route('track_order') }}"><i class="fa fa-truck"></i> Đơn hàng</a></li>
 							@if(Auth::user()->level == 1)
 								<li><a href="{{route('admin_index')}}">Quản lý</a></li>
 							@endif
@@ -27,7 +28,7 @@
 		<div class="header-body">
 			<div class="container beta-relative">
 				<div class="pull-left">
-					<a href="{{ route('home') }}" id="logo"><img src="{{ asset('source/assets/dest/images/logo-cake.png') }}" width="200px" alt=""></a>
+					<a href="{{ route('home') }}" id="logo" style="font-size: 30px; font-weight: bold; color: #10b981; text-decoration: none; display: block; margin-top: 10px; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);">LAPTOP STORE</a>
 				</div>
 				<div class="pull-right beta-components space-left ov">
 					<div class="space10">&nbsp;</div>
@@ -40,9 +41,17 @@
 
 					<div class="beta-comp">
 						
-                        <div class="cart">
+                        <div class="wishlist" style="display: inline-block; margin-right: 20px;">
+                            <div class="beta-select">
+                                <a href="{{ route('wishlist') }}" style="text-decoration: none; color: #10b981;">
+                                    <i class="fa fa-heart"></i> Yêu thích (@if(Session::has('wishlist')){{Session('wishlist')->totalQty}}@else 0 @endif)
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="cart" style="display: inline-block;">
 							<div class="beta-select">
-								<a href="{{ route('shopping_cart') }}" style="text-decoration: none; color: #333;">
+								<a href="{{ route('shopping_cart') }}" style="text-decoration: none; color: #10b981;">
 									<i class="fa fa-shopping-cart"></i> Giỏ hàng (@if(Session::has('cart')){{Session('cart')->totalQty}}@else Trống @endif) <i class="fa fa-chevron-down"></i>
 								</a>
 							</div>
@@ -86,11 +95,11 @@
 				<nav class="main-menu">
 					<ul class="l-inline ov">
 						<li><a href="{{ route('home') }}">Trang chủ</a></li>
-						<li><a href="#">Sản phẩm</a>
+						<li><a href="#">Loại Sản phẩm</a>
 							<ul class="sub-menu">
-								<li><a href="product_type.html">Sản phẩm 1</a></li>
-								<li><a href="product_type.html">Sản phẩm 2</a></li>
-								<li><a href="product_type.html">Sản phẩm 4</a></li>
+								@foreach($loai_sp as $ls)
+								<li><a href="{{ route('product_type', $ls->id) }}">{{ $ls->name }}</a></li>
+								@endforeach
 							</ul>
 						</li>
 						<li><a href="about.html">Giới thiệu</a></li>

@@ -13,4 +13,8 @@ class Product extends Model
     
     // allow mass assignment
     protected $guarded = [];
+
+    public function product_type() {
+        return $this->belongsTo(ProductType::class, 'id_type', 'id');
+    }
 }

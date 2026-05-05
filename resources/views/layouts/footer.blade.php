@@ -27,11 +27,9 @@
 					<div class="widget">
 						<h4 class="widget-title">Liên hệ chúng tôi</h4>
 						<div>
-							<div class="contact-info">
 								<i class="fa fa-map-marker"></i>
-								<p>30 South Park Avenue San Francisco, CA 94108 Phone: +78 123 456 78</p>
-								<p>Nemo enim ipsam voluptatem quia voluptas sit asnatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione.</p>
-							</div>
+								<p>90-92 Lê Thị Riêng, Bến Thành, Quận 1, TP. HCM. Phone: 0163 296 7751</p>
+								<p>Chuyên cung cấp các dòng Laptop chính hãng, MacBook, Gaming Laptop với giá tốt nhất thị trường.</p>
 						</div>
 					</div>
 				  </div>

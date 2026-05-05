@@ -22,11 +22,20 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(191);
         view()->composer('*', function($view){
+            $loai_sp = \App\Models\ProductType::all();
+            $data = ['loai_sp' => $loai_sp];
+            
             if(session('cart')){
                 $oldCart = session('cart');
                 $cart = new \App\Cart($oldCart);
-                $view->with(['cart'=>session('cart'), 'product_cart'=>$cart->items, 'totalPrice'=>$cart->totalPrice, 'totalQty'=>$cart->totalQty]);
+                $data = array_merge($data, [
+                    'cart' => session('cart'), 
+                    'product_cart' => $cart->items, 
+                    'totalPrice' => $cart->totalPrice, 
+                    'totalQty' => $cart->totalQty
+                ]);
             }
+            $view->with($data);
         });
     }
 }

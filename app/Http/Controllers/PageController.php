@@ -19,6 +19,15 @@ class PageController extends Controller
         return view('pages.index', compact('new_products', 'promotion_products', 'all_products'));
     }
 
+    public function getLoaiSp($id) {
+        $products_by_type = Product::where('id_type', $id)->paginate(6);
+        $other_types = \App\Models\ProductType::where('id', '<>', $id)->get();
+        $best_sellers = Product::where('new', 0)->take(4)->get();
+        $type_name = \App\Models\ProductType::find($id)->name;
+
+        return view('pages.loaisanpham', compact('products_by_type', 'other_types', 'best_sellers', 'type_name'));
+    }
+
     public function getProduct($id) {
         $product = Product::find($id);
         if (!$product) return redirect()->route('home');
@@ -97,5 +106,74 @@ class PageController extends Controller
                             ->orWhere('unit_price', $req->key)
                             ->get();
         return view('pages.search', compact('product'));
+    }
+
+    public function getTrackOrder() {
+        if (!Auth::check()) {
+            return redirect()->route('login')->with(['flag' => 'danger', 'message' => 'Vui lòng đăng nhập để theo dõi đơn hàng']);
+        }
+
+        $email = Auth::user()->email;
+        $bills = \App\Models\Bill::whereHas('customer', function($query) use ($email) {
+            $query->where('email', $email);
+        })->with('bill_detail.product')->orderBy('created_at', 'desc')->get();
+
+        return view('pages.track_order', compact('bills'));
+    }
+
+    public function getEditOrder($id) {
+        if (!Auth::check()) return redirect()->route('login');
+        
+        $bill = \App\Models\Bill::where('id', $id)->first();
+        if (!$bill) return redirect()->back()->with('error', 'Không tìm thấy đơn hàng');
+
+        // Check if the order belongs to the user (via email)
+        if ($bill->customer->email != Auth::user()->email) {
+            return redirect()->back()->with('error', 'Bạn không có quyền sửa đơn hàng này');
+        }
+
+        // Check status (only allow edit if status < 2)
+        if ($bill->status >= 2) {
+            return redirect()->back()->with('error', 'Đơn hàng đang giao hoặc đã hoàn thành, không thể sửa thông tin');
+        }
+
+        return view('pages.edit_order', compact('bill'));
+    }
+
+    public function postEditOrder(Request $req, $id) {
+        $bill = \App\Models\Bill::find($id);
+        if (!$bill) return redirect()->back();
+
+        if ($bill->status >= 2) return redirect()->back();
+
+        $customer = $bill->customer;
+        $customer->name = $req->name;
+        $customer->address = $req->address;
+        $customer->phone_number = $req->phone;
+        $customer->note = $req->note;
+        $customer->save();
+
+        return redirect()->route('track_order')->with('thanhcong', 'Cập nhật thông tin đơn hàng thành công');
+    }
+
+    public function getContact() {
+        return view('pages.contact');
+    }
+
+    public function postContact(Request $request) {
+        $request->validate([
+            'email' => 'required|email',
+            'message' => 'required'
+        ]);
+
+        \App\Models\Contact::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'subject' => $request->subject,
+            'message' => $request->message,
+            'status' => 0
+        ]);
+
+        return redirect()->back()->with('thongbao', 'Gửi liên hệ thành công! Chúng tôi sẽ sớm phản hồi bạn.');
     }
 }

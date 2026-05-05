@@ -16,20 +16,24 @@ class FoodFactory extends Factory
      */
     public function definition(): array
     {
-        $names = [
-            'Nho Xanh', 'Mùng Tơi', 'Dứa', 'Củ Dền', 'Cà Rốt', 
-            'Táo Đỏ', 'Gạo Lứt', 'Hạt Sen', 'Yến Mạch', 'Cam Sành'
+        $foodItems = [
+            ['name' => 'Nho Xanh', 'image' => 'img/grapes.png'],
+            ['name' => 'Mùng Tơi', 'image' => 'img/spinach.png'],
+            ['name' => 'Dứa', 'image' => 'img/pineapple.png'],
         ];
+        
+        $item = $this->faker->randomElement($foodItems);
+        
         $categories = ['Hoa quả', 'Thực phẩm khô', 'Rau hữu cơ', 'Sản phẩm nổi bật'];
         $price = $this->faker->numberBetween(10, 100) * 1000;
         $old_price = $price + $this->faker->numberBetween(1, 10) * 1000;
         
         return [
-            'name' => $this->faker->randomElement($names),
+            'name' => $item['name'],
             'category' => $this->faker->randomElement($categories),
             'price' => number_format($price, 0, ',', '.') . '₫',
             'old_price' => number_format($old_price, 0, ',', '.') . '₫',
-            'image' => 'https://via.placeholder.com/300x200',
+            'image' => $item['image'],
             'description' => $this->faker->paragraph(),
             'sodium' => $this->faker->numberBetween(5, 50) . 'mg',
             'fiber' => $this->faker->numberBetween(1, 10) . 'g',

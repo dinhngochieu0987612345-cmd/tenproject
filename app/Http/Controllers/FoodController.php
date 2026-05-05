@@ -47,6 +47,8 @@ class FoodController extends Controller
         if ($request->hasFile('image')) {
             $path = $request->file('image')->store('foods', 'public');
             $data['image'] = $path;
+        } elseif ($request->filled('image')) {
+            $data['image'] = $request->get('image');
         }
 
         Food::create($data);
@@ -58,5 +60,38 @@ class FoodController extends Controller
     {
         $food = Food::findOrFail($id);
         return view('food.show', compact('food'));
+    }
+
+    public function edit($id)
+    {
+        $food = Food::findOrFail($id);
+        $categories = ['Hoa quả', 'Thực phẩm khô', 'Rau hữu cơ', 'Sản phẩm nổi bật'];
+        return view('food.edit', compact('food', 'categories'));
+    }
+
+    public function update(FoodRequest $request, $id)
+    {
+        $food = Food::findOrFail($id);
+        $data = $request->validated();
+        
+        // Handle image if provided
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('foods', 'public');
+            $data['image'] = $path;
+        } elseif ($request->filled('image')) {
+            $data['image'] = $request->get('image');
+        }
+
+        $food->update($data);
+
+        return redirect()->route('food.index')->with('success', 'Món ăn đã được cập nhật thành công!');
+    }
+
+    public function destroy($id)
+    {
+        $food = Food::findOrFail($id);
+        $food->delete();
+
+        return redirect()->route('food.index')->with('success', 'Món ăn đã được xóa thành công!');
     }
 }

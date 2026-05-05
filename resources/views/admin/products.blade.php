@@ -16,6 +16,7 @@
         <tr align="center">
             <th>ID</th>
             <th>Tên sản phẩm</th>
+            <th>Loại</th>
             <th>Giá</th>
             <th>Giá KM</th>
             <th>Xóa</th>
@@ -27,6 +28,7 @@
         <tr class="odd gradeX" align="center">
             <td>{{$p->id}}</td>
             <td>{{$p->name}}</td>
+            <td>{{$p->product_type->name}}</td>
             <td>{{number_format($p->unit_price)}} đ</td>
             <td>{{number_format($p->promotion_price)}} đ</td>
             <td class="center">

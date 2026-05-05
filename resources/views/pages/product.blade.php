@@ -3,11 +3,11 @@
 <div class="inner-header">
 		<div class="container">
 			<div class="pull-left">
-				<h6 class="inner-title">Sản phẩm: {{ $product->name }}</h6>
+				<h6 class="inner-title">Laptop: {{ $product->name }}</h6>
 			</div>
 			<div class="pull-right">
 				<div class="beta-breadcrumb font-large">
-					<a href="{{ route('home') }}">Trang chủ</a> / <span>Sản phẩm</span>
+					<a href="{{ route('home') }}">Trang chủ</a> / <span>Laptop</span>
 				</div>
 			</div>
 			<div class="clearfix"></div>
@@ -71,7 +71,7 @@
 					</div>
 					<div class="space50">&nbsp;</div>
 					<div class="beta-products-list">
-						<h4>Sản phẩm tương tự</h4>
+						<h4>Laptop tương tự</h4>
 
 						<div class="row">
 							@foreach($related_products as $rp)

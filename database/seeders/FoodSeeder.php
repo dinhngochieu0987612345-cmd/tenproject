@@ -15,7 +15,7 @@ class FoodSeeder extends Seeder
     public function run(): void
     {
         // Xóa dữ liệu cũ trước khi seed mới (tùy chọn)
-        // Food::truncate();
+        Food::truncate();
 
         // Tạo 10 bản ghi ngẫu nhiên bằng Factory và Faker
         Food::factory()->count(10)->create();

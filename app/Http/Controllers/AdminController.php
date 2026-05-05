@@ -75,4 +75,65 @@ class AdminController extends Controller
         }
         return redirect()->back()->with('error', 'Không tìm thấy đơn hàng');
     }
+
+    public function getUpdateBillStatus($id, $status) {
+        $bill = Bill::with('customer')->find($id);
+        if ($bill) {
+            $bill->status = $status;
+            $bill->save();
+
+            // Ánh xạ tên trạng thái
+            $statusMapping = [
+                0 => 'Đang chờ xử lý',
+                1 => 'Đang chuẩn bị',
+                2 => 'Đang giao hàng',
+                3 => 'Đã giao hàng',
+                4 => 'Đã hủy'
+            ];
+            $statusName = $statusMapping[$status] ?? 'Cập nhật trạng thái';
+
+            // Gửi email thông báo cho khách hàng
+            if ($bill->customer && $bill->customer->email) {
+                try {
+                    \Illuminate\Support\Facades\Mail::to($bill->customer->email)->send(new \App\Mail\OrderStatusUpdated($bill, $statusName));
+                } catch (\Exception $e) {
+                    \Illuminate\Support\Facades\Log::error('Lỗi gửi mail cập nhật trạng thái: ' . $e->getMessage());
+                }
+            }
+
+            return redirect()->back()->with('success', 'Cập nhật trạng thái đơn hàng thành công và đã gửi email thông báo');
+        }
+        return redirect()->back()->with('error', 'Không tìm thấy đơn hàng');
+    }
+
+    /* Contact Management */
+    public function getListContact() {
+        $contacts = \App\Models\Contact::orderBy('created_at', 'desc')->get();
+        return view('admin.contact.list', compact('contacts'));
+    }
+
+    public function postReplyContact(Request $request, $id) {
+        $contact = \App\Models\Contact::find($id);
+        if ($contact) {
+            $replyContent = $request->reply_content;
+            
+            // Gửi email phản hồi
+            try {
+                \Illuminate\Support\Facades\Mail::raw($replyContent, function ($message) use ($contact) {
+                    $message->to($contact->email)
+                            ->subject('Phản hồi liên hệ từ Laptop Store: ' . ($contact->subject ?? 'Hỗ trợ khách hàng'));
+                });
+                
+                // Cập nhật trạng thái
+                $contact->status = 1;
+                $contact->reply_content = $replyContent;
+                $contact->save();
+                
+                return redirect()->back()->with('success', 'Đã gửi phản hồi thành công');
+            } catch (\Exception $e) {
+                return redirect()->back()->with('error', 'Lỗi gửi mail: ' . $e->getMessage());
+            }
+        }
+        return redirect()->back()->with('error', 'Không tìm thấy thông tin liên hệ');
+    }
 }

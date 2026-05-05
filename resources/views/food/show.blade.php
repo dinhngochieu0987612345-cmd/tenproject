@@ -6,7 +6,7 @@
 
     <div class="detail-container">
         <div class="detail-img">
-            <img src="{{ str_contains($food->image, 'http') ? $food->image : asset($food->image) }}" alt="{{ $food->name }}">
+            <img src="{{ str_contains($food->image, 'http') ? $food->image : (Str::startsWith($food->image, 'img/') ? asset($food->image) : asset('storage/' . $food->image)) }}" alt="{{ $food->name }}">
         </div>
 
         <div class="detail-info">
